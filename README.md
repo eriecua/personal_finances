@@ -71,12 +71,14 @@ Eso significa gastar cerca de $184 al mes.
 - Una selección activa puede cambiar un resultado.
 - El cálculo a mano sirve como prueba final.
 
-## Detalle técnico
+## Detalle técnico completo
+
+> **Las fórmulas completas están en [este documento](./docs/amortizacion-compra-grande.md).**
+> **El modelado completo también está ahí.**
 
 - Herramienta principal: Power BI.
 - Modelo de datos: tablas conectadas alrededor de Finanzas.
 - DAX: lenguaje de fórmulas de Power BI.
-- Explicación completa: [detalle técnico](./docs/amortizacion-compra-grande.md).
 
 ## Privacidad
 
