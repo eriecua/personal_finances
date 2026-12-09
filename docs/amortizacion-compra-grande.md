@@ -4,7 +4,7 @@ Este documento explica la segunda parte del proyecto.
 
 | Parte | Qué hace | Qué entrega |
 |---|---|---|
-| Control mensual | Ordena solo gastos | Gasto normal anterior |
+| Control mensual | Ordena solo gastos | Gasto promedio mensual |
 | Amortización | Recupera una compra bajando gastos | Dinero pendiente por mes |
 
 > La recuperación usa solo reducción de gastos.
@@ -31,22 +31,27 @@ Quedaban dos dudas claras.
 
 La idea central es simple.
 Cada dólar no gastado devuelve dinero a mis ahorros.
-Mi gasto normal anterior marca el punto de comparación.
+Mi gasto promedio mensual marca el punto de comparación.
 
 ## Cómo lo resuelve
 
-El control mensual aporta el gasto normal anterior.
+El control mensual aporta el gasto promedio mensual.
 La amortización compara cada mes contra ese valor.
 
 | Concepto | Regla | Valor |
 |---|---|---:|
-| Compra grande | Gasto desde $300 | $1,179.29 |
-| Gasto normal | Gasto menor de $300 | Variable |
-| Gasto normal anterior | Promedio de febrero a septiembre | $358.45 |
-| Ahorro del mes | Base menos gasto normal | Variable |
+| Compra grande | Un solo objeto desde $300 | $1,179.29 |
+| Gasto normal | Cada gasto menor de $300 | Variable |
+| Gasto promedio mensual | Promedio usado para amortizar | $358.45 |
+| Ahorro del mes | Promedio mensual menos gasto normal | Variable |
 | Ahorro acumulado | Suma desde octubre | Variable |
 | Dinero pendiente | Compra menos ahorro acumulado | Variable |
 
+- Una compra grande es un solo objeto.
+- Ese objeto cuesta $300 o más.
+- No es la suma de varias compras.
+- El gasto promedio mensual salió de febrero a septiembre.
+- La amortización usa ese promedio como base.
 - Gastar menos de $358.45 suma ahorro.
 - Gastar más de $358.45 resta ahorro.
 - Lo pendiente nunca baja de cero.
@@ -104,9 +109,10 @@ CALCULATE(
 )
 ```
 
-#### Gasto normal anterior
+#### Gasto promedio mensual
 
-Esta fórmula calcula mi gasto normal antes de octubre.
+Esta fórmula calcula el gasto promedio mensual anterior.
+Ese promedio se usa para amortizar la compra.
 El resultado fue $358.45 al mes.
 
 ```DAX
@@ -281,7 +287,7 @@ La fecha de corte fue el 9 de diciembre de 2026.
 
 ### Lectura de los meses
 
-- Mi gasto normal anterior era $358.45 al mes.
+- Mi gasto promedio mensual era $358.45 al mes.
 - Octubre gastó $386.44 sobre ese valor.
 - Ese exceso subió lo pendiente a $1,565.73.
 - Noviembre ahorró $182.03 contra el valor anterior.
@@ -306,7 +312,7 @@ La fecha de corte fue el 9 de diciembre de 2026.
 Aprendí que la amortización depende del control mensual.
 
 - Sin historial no existe una base confiable.
-- Sin esa base no puedo medir el ahorro.
+- Sin ese promedio no puedo medir el ahorro.
 - El filtro activo puede cambiar un resultado.
 - Un filtro es una condición que limita los datos.
 - Varios errores parecían errores de cálculo.
