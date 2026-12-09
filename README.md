@@ -36,8 +36,6 @@ Gastar más que el promedio resta recuperación.
 
 ## Ejemplo real
 
-Ahora sí tienen explicación estos números.
-
 | Número | Valor |
 |---|---:|
 | Gasto promedio mensual | $358.45 |
