@@ -1,9 +1,13 @@
 # Finanzas personales en Power BI
 
+Soy Erick Moreno.
+Soy Ingeniero Industrial.
+Trabajo en procesos.
+También trabajo en análisis de datos.
 Este proyecto convierte gastos personales en decisiones claras.
 Power BI es un programa para crear gráficos con datos.
 
-![Panel principal](./Analisis%20Financiero.png)
+![Panel principal](./capturas/panel-principal.png)
 
 ## Qué problema resuelve
 
@@ -38,7 +42,7 @@ Las fórmulas comparan cada mes contra ese valor.
 Gastar menos suma ahorro.
 Gastar más resta ahorro.
 
-![Modelo de datos](./Modelo%20estrella.png)
+![Modelo de datos](./capturas/modelo-estrella.png)
 
 ## Qué resultado da
 
@@ -74,10 +78,10 @@ Esa revisión encontró errores antes de publicar.
 
 Esta sección lista el contenido público del repositorio.
 
-- `Analisis Financiero.png`: panel principal.
-- `Modelo estrella.png`: estructura de los datos.
-- `Global.pdf`: informe exportado.
-- `september.pdf`: informe exportado.
+- `capturas/panel-principal.png`: panel principal.
+- `capturas/modelo-estrella.png`: estructura de los datos.
+- `reportes/informe-global.pdf`: informe exportado.
+- `reportes/informe-septiembre.pdf`: informe exportado.
 - `docs/amortizacion-compra-grande.md`: explicación completa del caso.
 - `capturas/`: imágenes del caso de amortización.
 
