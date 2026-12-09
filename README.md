@@ -10,11 +10,11 @@ Power BI es un programa para crear gráficos con datos.
 
 | Parte | Qué hace | Qué entrega |
 |---|---|---|
-| Control mensual | Ordena ingresos, gastos, ahorro | Gasto normal anterior |
+| Control mensual | Ordena solo gastos | Gasto normal anterior |
 | Amortización | Recupera una compra bajando gastos | Dinero pendiente por mes |
 
 > La recuperación usa solo reducción de gastos.
-> No usa ingresos nuevos.
+> Este Power BI no considera ingresos.
 > No es una deuda bancaria.
 > Es dinero devuelto poco a poco a mis ahorros.
 
@@ -27,7 +27,7 @@ El problema tenía dos partes.
 ### Primera parte: control mensual
 
 - No sabía cuánto gastaba cada mes.
-- No sabía cuánto ahorraba cada mes.
+- No sabía cuánto podía bajar cada mes.
 - Necesitaba una base mensual confiable.
 
 ### Segunda parte: compra grande
@@ -45,17 +45,17 @@ La pregunta fue simple.
 
 La solución sigue cuatro pasos.
 
-1. Registro ingresos cada mes.
-2. Registro gastos cada mes.
-3. Calculo el ahorro de cada mes.
-4. Comparo cada mes contra mi gasto normal anterior.
+1. Registro gastos cada mes.
+2. Ordeno gastos por categoría.
+3. Calculo el gasto normal anterior.
+4. Comparo cada mes contra ese valor.
 
 ### Control mensual
 
-- Los ingresos se ordenan por mes.
+- Este Power BI no considera ingresos.
 - Los gastos se ordenan por mes.
 - La categoría da otra vista de los gastos.
-- El ahorro sale de ingresos menos gastos.
+- El ahorro significa gastar menos que la base.
 
 ### Datos ordenados
 
@@ -65,7 +65,7 @@ Esa tabla se conecta con tablas de detalle.
 
 | Tabla | Qué guarda |
 |---|---|
-| Movimientos | Cada ingreso o gasto |
+| Movimientos | Cada gasto registrado |
 | Fecha | Día, mes, año |
 | Categoría | Tipo de gasto |
 | Cuenta | Cuenta usada |
