@@ -4,11 +4,11 @@ Este documento explica la segunda parte del proyecto.
 
 | Parte | Qué hace | Qué entrega |
 |---|---|---|
-| Control mensual | Ordena ingresos, gastos, ahorro | Gasto normal anterior |
+| Control mensual | Ordena solo gastos | Gasto normal anterior |
 | Amortización | Recupera una compra bajando gastos | Dinero pendiente por mes |
 
 > La recuperación usa solo reducción de gastos.
-> No usa ingresos nuevos.
+> Este Power BI no considera ingresos.
 > No es una deuda bancaria.
 > Es dinero devuelto poco a poco a mis ahorros.
 
