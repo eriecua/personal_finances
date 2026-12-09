@@ -36,6 +36,22 @@ Modelo de datos (estrella)
 - Visualizaciones pensadas para storytelling: KPI cards, series temporales, barras apiladas y tablas resumen
 
 
+## Caso de uso: amortización de una compra grande
+¿En cuánto tiempo recupero una compra de $1,179 sin ingresos, solo reduciendo mi gasto mensual? Las medidas DAX:
+- separan compras grandes (≥ $300) de gastos normales
+- calculan el gasto base antes de la compra ($358.45/mes)
+- acumulan el ahorro mes a mes y muestran cuánto falta por recuperar
+- calculan el tope de gasto de cada mes (punto de equilibrio)
+
+Incluye cálculos a mano, resultados y errores corregidos durante el desarrollo.
+
+![Dashboard de amortización](./capturas/dashboard-amortizacion.png)
+
+Tarjetas del mes en curso: **gasto máximo**, **gastado** y **lo que queda**, que se actualizan solas con `TODAY()`.
+
+👉 [Ver documentación completa](./docs/amortizacion-compra-grande.md)
+
+
 ## Estructura técnica
 - Modelo: Estrella (tablas de hechos y dimensiones)
 - Medidas: DAX centradas en agregaciones, porcentajes y cálculos acumulados (YTD)
@@ -68,6 +84,10 @@ Texto listo para LinkedIn (inglés)
 - Modelo estrella.png — diagrama del modelo de datos
 - Global.pdf — export del informe
 - september.pdf — export del informe
+- docs/amortizacion-compra-grande.md — caso de uso de amortización con medidas DAX explicadas
+- capturas/ — imágenes del dashboard, la tabla y el gráfico de amortización
+
+> El archivo PBIX y los datos fuente no se incluyen en este repositorio público por privacidad. La documentación y las capturas muestran el modelo, las medidas DAX y los resultados del caso.
 
 
 ## Siguientes pasos (opcional)
