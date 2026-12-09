@@ -1,171 +1,294 @@
-# Caso de uso: ¿En cuánto tiempo recupero una compra grande sin ingresos?
+# Recuperar una compra grande sin ingresos
 
-## El problema
-En octubre de 2026 compré una MacBook Air por **$1,179.29** (flete incluido). No tengo ingresos fijos: vivo de mis ahorros. La pregunta era:
+Este caso calcula cuánto debo bajar mi gasto mensual.
+La meta es recuperar una compra con ahorros.
 
-> ¿Cuánto debo reducir mi gasto mensual para "devolverle" a mis ahorros el costo de la compra, y en qué mes termino?
+## Qué problema resuelve
 
-La idea: la compra se recupera **gastando menos de lo normal**. Cada dólar que no gasto respecto a mi gasto habitual es un dólar que "pago" de la compra.
+El problema era recuperar $1,179.29 sin ingresos fijos.
+Compré una MacBook Air en octubre de 2026.
+El precio final fue $1,179.29.
+Ese precio incluyó el flete.
+Vivía de mis ahorros en ese momento.
+Necesitaba saber cuánto gastar cada mes.
+También necesitaba saber cuándo terminaría.
+La idea central es simple.
+Cada dólar no gastado devuelve dinero a mis ahorros.
+Mi gasto normal anterior marca el punto de comparación.
 
----
+## Cómo lo resuelve
 
-## Lógica del cálculo
+El cálculo compara cada mes contra mi gasto normal anterior.
+Una compra grande cuesta $300 o más.
+Un gasto normal cuesta menos de $300.
+Mi gasto normal anterior fue $358.45 al mes.
+Ese valor salió de febrero a septiembre.
+Gastar menos de $358.45 suma ahorro.
+Gastar más de $358.45 resta ahorro.
+El ahorro acumulado suma todos los meses desde octubre.
+Lo pendiente resta el ahorro acumulado de la compra.
+Lo pendiente nunca baja de cero.
 
-| Concepto | Definición |
-|---|---|
-| Compra grande | Cualquier gasto **≥ $300** (no cabe en el presupuesto de un mes) |
-| Promedio Base | Gasto normal mensual promedio **antes** de la compra |
-| Ahorro del mes | Promedio Base − Gasto normal del mes |
-| Ahorro Acumulado | Suma del ahorro desde el mes de la compra |
-| Pendiente | Deuda − Ahorro Acumulado (nunca menor que 0) |
+### Datos usados
 
----
+Los datos están ordenados para responder preguntas por mes.
+El modelo estrella ordena los datos para analizarlos.
+Ese modelo tiene una tabla central llamada Finanzas.
+Finanzas guarda cada movimiento de dinero.
+La tabla Calendario guarda las fechas.
+La tabla Categoría guarda el tipo de gasto.
+La tabla Cuenta guarda la cuenta usada.
+La tabla Etiqueta guarda marcas adicionales.
 
-## Modelo
-Modelo estrella: tabla de hechos **Finanzas** relacionada con las dimensiones **Calendario**, **Categoría**, **Cuenta** y **Etiqueta**.
+### Fórmulas usadas
 
-Columnas calculadas nuevas:
+DAX es el lenguaje de fórmulas de Power BI.
+Una medida es un cálculo que cambia con los filtros.
+Una columna calculada guarda un valor en cada fila.
+Power BI es un programa para crear gráficos con datos.
+
+#### Tipo de compra
+
+Esta fórmula marca cada gasto como grande o normal.
 
 ```DAX
--- Finanzas: etiqueta cada gasto
-Tipo de compra = IF(Finanzas[Gastos] >= 300, "Compra Grande", "Compra Normal")
-
--- Calendario: primer día del mes, para agrupar y comparar meses
-MesFecha = DATE(YEAR(Calendario[Fecha]), MONTH(Calendario[Fecha]), 1)
+Tipo de compra =
+IF(Finanzas[Gastos] >= 300, "Compra Grande", "Compra Normal")
 ```
 
----
+#### Primer día del mes
 
-## Medidas DAX
+Esta fórmula convierte cada fecha al primer día.
+Ese cambio permite comparar meses completos.
 
-### Gasto Normal
+```DAX
+MesFecha =
+DATE(YEAR(Calendario[Fecha]), MONTH(Calendario[Fecha]), 1)
+```
+
+#### Gasto normal
+
+Esta fórmula suma solo los gastos normales.
+La compra grande queda fuera del cálculo.
+
 ```DAX
 Gasto Normal =
-CALCULATE([Gastos total], Finanzas[Tipo de compra] = "Compra Normal")
+CALCULATE(
+    [Gastos total],
+    Finanzas[Tipo de compra] = "Compra Normal"
+)
 ```
-Suma solo los gastos normales y deja fuera la compra grande.
 
-### Promedio Base
+#### Gasto normal anterior
+
+Esta fórmula calcula mi gasto normal antes de octubre.
+El resultado fue $358.45 al mes.
+
 ```DAX
 Promedio Base =
 VAR FechaCompra =
-    CALCULATE(MIN(Finanzas[Fecha]),
-      Finanzas[Tipo de compra] = "Compra Grande", REMOVEFILTERS())
-VAR MesCompra = DATE(YEAR(FechaCompra), MONTH(FechaCompra), 1)
+    CALCULATE(
+        MIN(Finanzas[Fecha]),
+        Finanzas[Tipo de compra] = "Compra Grande",
+        REMOVEFILTERS()
+    )
+VAR MesCompra =
+    DATE(YEAR(FechaCompra), MONTH(FechaCompra), 1)
 RETURN
 CALCULATE(
     AVERAGEX(
-        FILTER(ALL(Calendario[MesFecha]), Calendario[MesFecha] < MesCompra),
+        FILTER(
+            ALL(Calendario[MesFecha]),
+            Calendario[MesFecha] < MesCompra
+        ),
         [Gasto Normal]
     ),
     REMOVEFILTERS()
 )
 ```
-1. Encuentra la fecha de la compra grande (15/10 → mes 01/10).
-2. Toma los meses anteriores (feb–sep).
-3. Calcula el gasto normal de cada mes y los promedia.
 
-Cálculo a mano: (158.18 + 261.89 + 560.63 + 454.68 + 423.59 + 443.41 + 226.00 + 339.24) ÷ 8 = **358.45**
+El cálculo a mano confirma ese resultado.
+La suma de febrero a septiembre fue $2,867.62.
+Esa suma se divide entre 8 meses.
+El resultado es $358.45 al mes.
 
-### Ahorro
+#### Ahorro del mes
+
+Esta fórmula compara el mes contra $358.45.
+Un resultado positivo significa ahorro.
+Un resultado negativo significa gasto extra.
+
 ```DAX
 Ahorro =
-IF(ISBLANK([Gasto Normal]), BLANK(), [Promedio Base] - [Gasto Normal])
+IF(
+    ISBLANK([Gasto Normal]),
+    BLANK(),
+    [Promedio Base] - [Gasto Normal]
+)
 ```
 
-### Ahorro Acumulado
+#### Ahorro acumulado
+
+Esta fórmula suma el ahorro desde octubre.
+Cada mes nuevo actualiza el total.
+
 ```DAX
 Ahorro Acumulado =
 VAR MesActual = MAX(Calendario[MesFecha])
 VAR FechaCompra =
-    CALCULATE(MIN(Finanzas[Fecha]),
-      Finanzas[Tipo de compra] = "Compra Grande", REMOVEFILTERS())
-VAR MesCompra = DATE(YEAR(FechaCompra), MONTH(FechaCompra), 1)
+    CALCULATE(
+        MIN(Finanzas[Fecha]),
+        Finanzas[Tipo de compra] = "Compra Grande",
+        REMOVEFILTERS()
+    )
+VAR MesCompra =
+    DATE(YEAR(FechaCompra), MONTH(FechaCompra), 1)
 RETURN
-IF(MesActual < MesCompra, BLANK(),
-  CALCULATE(
-    SUMX(
-      FILTER(ALL(Calendario[MesFecha]),
-        Calendario[MesFecha] >= MesCompra && Calendario[MesFecha] <= MesActual),
-      [Ahorro]),
-    REMOVEFILTERS()))
+IF(
+    MesActual < MesCompra,
+    BLANK(),
+    CALCULATE(
+        SUMX(
+            FILTER(
+                ALL(Calendario[MesFecha]),
+                Calendario[MesFecha] >= MesCompra
+                    && Calendario[MesFecha] <= MesActual
+            ),
+            [Ahorro]
+        ),
+        REMOVEFILTERS()
+    )
+)
 ```
 
-### Deuda y Pendiente
+#### Dinero pendiente
+
+Esta fórmula muestra cuánto falta por recuperar.
+El valor baja cuando el ahorro acumulado sube.
+
 ```DAX
 Deuda =
-CALCULATE([Gastos total], Finanzas[Tipo de compra] = "Compra Grande", REMOVEFILTERS())
+CALCULATE(
+    [Gastos total],
+    Finanzas[Tipo de compra] = "Compra Grande",
+    REMOVEFILTERS()
+)
 
 Pendiente =
-IF(ISBLANK([Ahorro Acumulado]), BLANK(), MAX(0, [Deuda] - [Ahorro Acumulado]))
+IF(
+    ISBLANK([Ahorro Acumulado]),
+    BLANK(),
+    MAX(0, [Deuda] - [Ahorro Acumulado])
+)
 ```
 
-### Tope de gasto del mes (punto de equilibrio)
+#### Tope de gasto del mes
+
+Esta fórmula muestra cuánto puedo gastar este mes.
+El tope busca cerrar el mes en cero.
+
 ```DAX
 Gasto Maximo Mes =
-VAR MesActual = DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
+VAR MesActual =
+    DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
 VAR MesAnterior = EDATE(MesActual, -1)
 VAR AcumAnterior =
-    CALCULATE([Ahorro Acumulado], REMOVEFILTERS(), Calendario[MesFecha] = MesAnterior)
+    CALCULATE(
+        [Ahorro Acumulado],
+        REMOVEFILTERS(),
+        Calendario[MesFecha] = MesAnterior
+    )
 RETURN
 [Promedio Base] + AcumAnterior
 ```
-Fórmula: **Gasto máximo = Base + Acumulado anterior**. Es lo que puedo gastar en el mes para quedar exactamente en 0.
 
-A mano (diciembre): 358.45 + (−204.41) = **154.04**
+En diciembre el cálculo fue $358.45 menos $204.41.
+El tope de diciembre quedó en $154.04.
 
-### Gastado este mes y lo que queda
+#### Dinero disponible este mes
+
+Esta fórmula resta lo gastado del tope mensual.
+El resultado muestra cuánto dinero queda.
+
 ```DAX
 Gastado Este Mes =
-VAR MesActual = DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
+VAR MesActual =
+    DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
 RETURN
-CALCULATE([Gasto Normal], REMOVEFILTERS(), Calendario[MesFecha] = MesActual)
+CALCULATE(
+    [Gasto Normal],
+    REMOVEFILTERS(),
+    Calendario[MesFecha] = MesActual
+)
 
-Me Queda = [Gasto Maximo Mes] - [Gastado Este Mes]
+Me Queda =
+[Gasto Maximo Mes] - [Gastado Este Mes]
 ```
-A mano: 154.04 − 23.30 = **130.74**
 
-Las tres medidas van en tarjetas. Con `TODAY()` cambian solas cada mes.
+Al 9 de diciembre llevaba $23.30 gastados.
+El cálculo fue $154.04 menos $23.30.
+Me quedaban $130.74 para diciembre.
 
-### Rutina mensual (5 minutos)
-1. Registrar los gastos en el Excel.
-2. Power BI → **Inicio → Actualizar**.
-3. Revisar la tarjeta **Me Queda**.
+### Rutina mensual
 
----
+La rutina mensual toma cerca de 5 minutos.
+Primero registro los gastos del mes.
+Después actualizo los datos en Power BI.
+Al final reviso la tarjeta Me Queda.
 
-## Resultados (al 9 de diciembre de 2026)
+## Qué resultado da
+
+El resultado muestra una recuperación más lenta de lo esperado.
+Octubre tuvo demasiado gasto normal.
+Noviembre corrigió parte de ese exceso.
+Diciembre empezó con gasto bajo.
 
 | Mes | Gasto normal | Ahorro | Ahorro acumulado | Pendiente |
-|---|---|---|---|---|
-| Octubre | 744.89 | −386.44 | −386.44 | 1,565.73 |
-| Noviembre | 176.42 | 182.03 | −204.41 | 1,383.70 |
-| Diciembre* | 23.30 | 335.15 | 130.74 | 1,048.55 |
+|---|---:|---:|---:|---:|
+| Octubre | $744.89 | -$386.44 | -$386.44 | $1,565.73 |
+| Noviembre | $176.42 | $182.03 | -$204.41 | $1,383.70 |
+| Diciembre* | $23.30 | $335.15 | $130.74 | $1,048.55 |
 
-\*Mes en curso.
+Diciembre todavía estaba en curso.
+La fecha de corte fue el 9 de diciembre de 2026.
+Mi gasto normal anterior era $358.45 al mes.
+Octubre gastó $386.44 sobre ese valor.
+Ese exceso subió lo pendiente a $1,565.73.
+Noviembre ahorró $182.03 contra el valor anterior.
+Al 9 de diciembre faltaban $1,048.55.
+Para terminar en 6 meses debo ahorrar $175 mensuales.
+Eso significa gastar cerca de $184 al mes.
+Mi tope de diciembre fue $154.04.
+Ese tope buscaba cerrar diciembre en cero.
 
-![Dashboard de amortización](../capturas/dashboard-amortizacion.png)
+![Panel de amortización](../capturas/dashboard-amortizacion.png)
 
 ![Tabla de amortización](../capturas/tabla-amortizacion.png)
 
-![Pendiente por mes](../capturas/grafico-pendiente.png)
+![Dinero pendiente por mes](../capturas/grafico-pendiente.png)
 
-**Insights**
-- El gasto normal promedio antes de la compra era **$358.45/mes**.
-- Octubre tuvo **$386 de gasto extra** además de la compra, y eso subió la deuda a $1,565.
-- Para terminar en 6 meses: ahorrar **~$175/mes**, es decir, gastar máximo **~$184/mes**.
-- Punto de equilibrio de diciembre: gastar máximo **$154.04** para cerrar el acumulado en 0.
+## Qué aprendí
 
----
+Aprendí a revisar el filtro antes de culpar la fórmula.
+Un filtro es una condición que limita los datos.
+Varios errores parecían errores de cálculo.
+En realidad eran errores de contexto.
+El contexto es el conjunto de filtros activo.
 
-## Errores encontrados y lecciones
+### Errores corregidos
 
-| Problema | Causa | Solución |
+Cada error dejó una regla clara para futuros cálculos.
+
+| Problema | Causa | Corrección |
 |---|---|---|
-| Error "PLACEHOLDER" al filtrar | `Tipo de compra` era una **medida** | Crearla como **columna calculada**: se filtra por columnas, no por medidas |
-| `Promedio Base` igual al gasto de cada mes | El visual usaba el mes en texto, y ese filtro no se quitaba | `REMOVEFILTERS()` dentro de `CALCULATE` |
-| Promedio incluía meses después de la compra | `Finanzas[Mes]` era un número (1–12) comparado con una fecha | Columna `MesFecha` en **Calendario** con fecha real |
-| El mes de la compra se colaba en el promedio | Comparar contra el día (15/10) en lugar del mes (01/10) | Convertir la fecha de compra a primer día del mes |
-| Gráfico engañoso | Dos ejes Y con escalas distintas y eje sin empezar en 0 | Una sola línea (Pendiente), eje desde 0 y línea de meta en 0 |
+| Error al filtrar por tipo | El tipo era una medida | Crear una columna calculada |
+| Promedio igual al gasto mensual | El mes en texto seguía filtrando | Quitar filtros con REMOVEFILTERS |
+| Promedio con meses posteriores | El mes era un número | Usar una fecha real |
+| Octubre dentro del promedio | La comparación usaba el día | Usar el primer día |
+| Gráfico difícil de leer | Tenía dos ejes verticales | Usar un solo eje desde cero |
 
-**Conceptos clave aplicados:** columnas vs. medidas, `CALCULATE` (filtrar antes de calcular), iteradores (`AVERAGEX`, `SUMX`), variables (`VAR`/`RETURN`), propagación de filtros en modelo estrella y `REMOVEFILTERS`.
+REMOVEFILTERS es una instrucción que quita filtros activos.
+Esa instrucción evita que un gráfico cambie el cálculo.
+También aprendí a calcular resultados a mano.
+El cálculo manual confirmó el gasto anterior de $358.45.
+Esa prueba separó errores reales de resultados incómodos.
