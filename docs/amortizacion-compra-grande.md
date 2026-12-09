@@ -1,27 +1,34 @@
 # Recuperar una compra grande sin ingresos
 
 Este documento explica la segunda parte del proyecto.
-La primera parte controla ingresos cada mes.
-También controla gastos cada mes.
-También controla el ahorro cada mes.
-Esta segunda parte recupera una compra grande.
-La recuperación usa solo reducción de gastos.
-No usa ingresos nuevos.
-No es una deuda bancaria.
-Es dinero devuelto poco a poco a mis ahorros.
+
+| Parte | Qué hace | Qué entrega |
+|---|---|---|
+| Control mensual | Ordena ingresos, gastos, ahorro | Gasto normal anterior |
+| Amortización | Recupera una compra bajando gastos | Dinero pendiente por mes |
+
+> La recuperación usa solo reducción de gastos.
+> No usa ingresos nuevos.
+> No es una deuda bancaria.
+> Es dinero devuelto poco a poco a mis ahorros.
 
 ## Qué problema resuelve
 
 El control mensual ya mostraba mis gastos anteriores.
 Ese historial permitió calcular una base mensual.
 Después apareció el problema de recuperar $1,179.29.
-No tenía ingresos fijos en ese momento.
-Compré una MacBook Air en octubre de 2026.
-El precio final fue $1,179.29.
-Ese precio incluyó el flete.
-Vivía de mis ahorros en ese momento.
-Necesitaba saber cuánto gastar cada mes.
-También necesitaba saber cuándo terminaría.
+
+- Compré una MacBook Air en octubre de 2026.
+- El precio final fue $1,179.29.
+- Ese precio incluyó el flete.
+- No tenía ingresos fijos en ese momento.
+- Vivía de mis ahorros en ese momento.
+
+Quedaban dos dudas claras.
+
+- ¿Cuánto puedo gastar cada mes?
+- ¿Cuándo termino de recuperar la compra?
+
 La idea central es simple.
 Cada dólar no gastado devuelve dinero a mis ahorros.
 Mi gasto normal anterior marca el punto de comparación.
@@ -30,26 +37,33 @@ Mi gasto normal anterior marca el punto de comparación.
 
 El control mensual aporta el gasto normal anterior.
 La amortización compara cada mes contra ese valor.
-Una compra grande cuesta $300 o más.
-Un gasto normal cuesta menos de $300.
-Mi gasto normal anterior fue $358.45 al mes.
-Ese valor salió de febrero a septiembre.
-Gastar menos de $358.45 suma ahorro.
-Gastar más de $358.45 resta ahorro.
-El ahorro acumulado suma todos los meses desde octubre.
-Lo pendiente resta el ahorro acumulado de la compra.
-Lo pendiente nunca baja de cero.
+
+| Concepto | Regla | Valor |
+|---|---|---:|
+| Compra grande | Gasto desde $300 | $1,179.29 |
+| Gasto normal | Gasto menor de $300 | Variable |
+| Gasto normal anterior | Promedio de febrero a septiembre | $358.45 |
+| Ahorro del mes | Base menos gasto normal | Variable |
+| Ahorro acumulado | Suma desde octubre | Variable |
+| Dinero pendiente | Compra menos ahorro acumulado | Variable |
+
+- Gastar menos de $358.45 suma ahorro.
+- Gastar más de $358.45 resta ahorro.
+- Lo pendiente nunca baja de cero.
 
 ### Datos usados
 
 Los datos están ordenados para responder preguntas por mes.
 El modelo estrella ordena los datos para analizarlos.
 Ese modelo tiene una tabla central llamada Finanzas.
-Finanzas guarda cada movimiento de dinero.
-La tabla Calendario guarda las fechas.
-La tabla Categoría guarda el tipo de gasto.
-La tabla Cuenta guarda la cuenta usada.
-La tabla Etiqueta guarda marcas adicionales.
+
+| Tabla | Qué guarda |
+|---|---|
+| Finanzas | Cada movimiento de dinero |
+| Calendario | Fechas |
+| Categoría | Tipo de gasto |
+| Cuenta | Cuenta usada |
+| Etiqueta | Marcas adicionales |
 
 ### Fórmulas usadas
 
@@ -243,16 +257,18 @@ Me quedaban $130.74 para diciembre.
 ### Rutina mensual
 
 La rutina mensual toma cerca de 5 minutos.
-Primero registro los gastos del mes.
-Después actualizo los datos en Power BI.
-Al final reviso la tarjeta Me Queda.
+
+1. Registro los gastos del mes.
+2. Actualizo los datos en Power BI.
+3. Reviso la tarjeta Me Queda.
 
 ## Qué resultado da
 
 El resultado muestra una recuperación más lenta de lo esperado.
-Octubre tuvo demasiado gasto normal.
-Noviembre corrigió parte de ese exceso.
-Diciembre empezó con gasto bajo.
+
+- Octubre tuvo demasiado gasto normal.
+- Noviembre corrigió parte de ese exceso.
+- Diciembre empezó con gasto bajo.
 
 | Mes | Gasto normal | Ahorro | Ahorro acumulado | Pendiente |
 |---|---:|---:|---:|---:|
@@ -262,15 +278,22 @@ Diciembre empezó con gasto bajo.
 
 Diciembre todavía estaba en curso.
 La fecha de corte fue el 9 de diciembre de 2026.
-Mi gasto normal anterior era $358.45 al mes.
-Octubre gastó $386.44 sobre ese valor.
-Ese exceso subió lo pendiente a $1,565.73.
-Noviembre ahorró $182.03 contra el valor anterior.
-Al 9 de diciembre faltaban $1,048.55.
-Para terminar en 6 meses debo ahorrar $175 mensuales.
-Eso significa gastar cerca de $184 al mes.
-Mi tope de diciembre fue $154.04.
-Ese tope buscaba cerrar diciembre en cero.
+
+### Lectura de los meses
+
+- Mi gasto normal anterior era $358.45 al mes.
+- Octubre gastó $386.44 sobre ese valor.
+- Ese exceso subió lo pendiente a $1,565.73.
+- Noviembre ahorró $182.03 contra el valor anterior.
+- Al 9 de diciembre faltaban $1,048.55.
+
+### Meta de recuperación
+
+- La meta es terminar en 6 meses.
+- Para lograrlo debo ahorrar $175 mensuales.
+- Eso significa gastar cerca de $184 al mes.
+- Mi tope de diciembre fue $154.04.
+- Ese tope buscaba cerrar diciembre en cero.
 
 ![Panel de amortización](../capturas/dashboard-amortizacion.png)
 
@@ -281,13 +304,14 @@ Ese tope buscaba cerrar diciembre en cero.
 ## Qué aprendí
 
 Aprendí que la amortización depende del control mensual.
-Sin historial no existe una base confiable.
-Sin esa base no puedo medir el ahorro.
-También aprendí a revisar el filtro antes de culpar la fórmula.
-Un filtro es una condición que limita los datos.
-Varios errores parecían errores de cálculo.
-En realidad eran errores de contexto.
-El contexto es el conjunto de filtros activo.
+
+- Sin historial no existe una base confiable.
+- Sin esa base no puedo medir el ahorro.
+- El filtro activo puede cambiar un resultado.
+- Un filtro es una condición que limita los datos.
+- Varios errores parecían errores de cálculo.
+- En realidad eran errores de contexto.
+- El contexto es el conjunto de filtros activo.
 
 ### Errores corregidos
 
@@ -303,6 +327,6 @@ Cada error dejó una regla clara para futuros cálculos.
 
 REMOVEFILTERS es una instrucción que quita filtros activos.
 Esa instrucción evita que un gráfico cambie el cálculo.
-También aprendí a calcular resultados a mano.
+El cálculo a mano quedó como prueba final.
 El cálculo manual confirmó el gasto anterior de $358.45.
 Esa prueba separó errores reales de resultados incómodos.
