@@ -1,11 +1,21 @@
 # Recuperar una compra grande sin ingresos
 
-Este caso calcula cuánto debo bajar mi gasto mensual.
-La meta es recuperar una compra con ahorros.
+Este documento explica la segunda parte del proyecto.
+La primera parte controla ingresos cada mes.
+También controla gastos cada mes.
+También controla el ahorro cada mes.
+Esta segunda parte recupera una compra grande.
+La recuperación usa solo reducción de gastos.
+No usa ingresos nuevos.
+No es una deuda bancaria.
+Es dinero devuelto poco a poco a mis ahorros.
 
 ## Qué problema resuelve
 
-El problema era recuperar $1,179.29 sin ingresos fijos.
+El control mensual ya mostraba mis gastos anteriores.
+Ese historial permitió calcular una base mensual.
+Después apareció el problema de recuperar $1,179.29.
+No tenía ingresos fijos en ese momento.
 Compré una MacBook Air en octubre de 2026.
 El precio final fue $1,179.29.
 Ese precio incluyó el flete.
@@ -18,7 +28,8 @@ Mi gasto normal anterior marca el punto de comparación.
 
 ## Cómo lo resuelve
 
-El cálculo compara cada mes contra mi gasto normal anterior.
+El control mensual aporta el gasto normal anterior.
+La amortización compara cada mes contra ese valor.
 Una compra grande cuesta $300 o más.
 Un gasto normal cuesta menos de $300.
 Mi gasto normal anterior fue $358.45 al mes.
@@ -269,7 +280,10 @@ Ese tope buscaba cerrar diciembre en cero.
 
 ## Qué aprendí
 
-Aprendí a revisar el filtro antes de culpar la fórmula.
+Aprendí que la amortización depende del control mensual.
+Sin historial no existe una base confiable.
+Sin esa base no puedo medir el ahorro.
+También aprendí a revisar el filtro antes de culpar la fórmula.
 Un filtro es una condición que limita los datos.
 Varios errores parecían errores de cálculo.
 En realidad eran errores de contexto.
