@@ -10,7 +10,7 @@ Power BI es un programa para crear gráficos con datos.
 
 | Parte | Qué hace | Qué entrega |
 |---|---|---|
-| Control mensual | Ordena solo gastos | Gasto normal anterior |
+| Control mensual | Ordena solo gastos | Gasto promedio mensual |
 | Amortización | Recupera una compra bajando gastos | Dinero pendiente por mes |
 
 > La recuperación usa solo reducción de gastos.
@@ -47,7 +47,7 @@ La solución sigue cuatro pasos.
 
 1. Registro gastos cada mes.
 2. Ordeno gastos por categoría.
-3. Calculo el gasto normal anterior.
+3. Calculo el gasto promedio mensual.
 4. Comparo cada mes contra ese valor.
 
 ### Control mensual
@@ -55,7 +55,7 @@ La solución sigue cuatro pasos.
 - Este Power BI no considera ingresos.
 - Los gastos se ordenan por mes.
 - La categoría da otra vista de los gastos.
-- El ahorro significa gastar menos que la base.
+- El ahorro significa gastar menos que el promedio mensual.
 
 ### Datos ordenados
 
@@ -80,17 +80,22 @@ Aquí recupero el monto bajando gastos.
 DAX es el lenguaje de fórmulas de Power BI.
 Una medida es un cálculo que cambia con los filtros.
 
-- Una compra grande cuesta $300 o más.
+- Una compra grande es un solo objeto.
+- Ese objeto cuesta $300 o más.
+- No es la suma de varias compras.
 - Un gasto normal cuesta menos de $300.
-- Mi gasto normal anterior fue $358.45 al mes.
-- Gastar menos suma ahorro.
-- Gastar más resta ahorro.
+- El gasto promedio mensual es otro valor.
+- Ese promedio salió de febrero a septiembre.
+- El promedio fue $358.45 al mes.
+- La amortización usa ese promedio como base.
+- Gastar menos que el promedio suma ahorro.
+- Gastar más que el promedio resta ahorro.
 
 ## Qué resultado da
 
 El control mensual creó la base del cálculo.
-Esa base fue $358.45 de gasto normal mensual.
-La amortización usa esa base cada mes.
+Esa base fue el gasto promedio mensual de $358.45.
+La amortización usa ese promedio cada mes.
 
 El panel responde cuatro preguntas.
 
@@ -129,7 +134,7 @@ La explicación completa está en [este documento](./docs/amortizacion-compra-gr
 La lección principal fue cuidar la base mensual.
 
 - Sin meses anteriores no existe una base confiable.
-- Sin esa base no puedo medir el ahorro.
+- Sin ese promedio no puedo medir el ahorro.
 - El filtro activo puede cambiar un resultado.
 - El tipo de campo puede causar un error.
 - Una fecha mal comparada puede causar un error.
