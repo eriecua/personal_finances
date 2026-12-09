@@ -36,6 +36,8 @@ Gastar más que el promedio resta recuperación.
 
 ## Ejemplo real
 
+La tabla compara mi promedio, la compra grande y lo que falta recuperar.
+
 | Número | Valor |
 |---|---:|
 | Gasto promedio mensual | $358.45 |
