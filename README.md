@@ -23,7 +23,7 @@ El proyecto tiene dos partes conectadas.
 | Parte | Qué hace | Qué entrega |
 |---|---|---|
 | Control mensual | Ordena solo gastos | Gasto promedio mensual |
-| Amortización | Compara cada mes contra el promedio | Dinero pendiente |
+| Recuperación | Compara cada mes contra el promedio | Cuánto falta recuperar |
 
 Amortizar significa recuperar un monto poco a poco.
 Aquí recupero el monto bajando gastos.
@@ -36,24 +36,24 @@ Estos tres valores cumplen funciones distintas.
 |---|---|---:|
 | Compra grande | Un solo objeto desde $300 | $1,179.29 |
 | Gasto normal | Cada gasto menor de $300 | Variable |
-| Gasto promedio mensual | Promedio usado para amortizar | $358.45 |
+| Gasto promedio mensual | Valor usado para comparar meses | $358.45 |
 
 - Una compra grande es un solo objeto.
 - Ese objeto cuesta $300 o más.
 - No es la suma de varias compras.
 - El gasto promedio mensual es otro valor.
 - Ese promedio salió de febrero a septiembre.
-- La amortización usa ese promedio como base.
+- La recuperación usa ese promedio para comparar.
 
 ### Números de este caso
 
-Ahora sí tienen contexto estos valores.
+Estos valores ya tienen explicación.
 
 | Número | Qué significa | Valor |
 |---|---|---:|
-| Gasto promedio mensual | Base para comparar cada mes | $358.45 |
+| Gasto promedio mensual | Valor para comparar cada mes | $358.45 |
 | Compra grande | Monto total por recuperar | $1,179.29 |
-| Pendiente | Falta al 9 de diciembre | $1,048.55 |
+| Falta por recuperar | Valor al 9 de diciembre | $1,048.55 |
 | Gasto de la meta | Gasto mensual buscado | Cerca de $184 |
 
 ![Panel principal](./capturas/panel-principal.png)
@@ -62,7 +62,7 @@ Para leer el panel mira tres cosas.
 
 - El gasto del mes muestra lo ya gastado.
 - El promedio mensual marca la comparación.
-- Lo pendiente muestra cuánto falta recuperar.
+- El valor pendiente muestra cuánto falta recuperar.
 
 ## Problema
 
@@ -72,7 +72,7 @@ El problema apareció en dos momentos.
 
 - No sabía cuánto gastaba cada mes.
 - No sabía cuánto podía bajar cada mes.
-- Necesitaba una base mensual confiable.
+- Necesitaba un valor mensual confiable.
 
 ### Después apareció una compra grande
 
@@ -95,7 +95,7 @@ La solución sigue cuatro pasos.
 4. Comparo cada mes contra ese promedio.
 
 El ahorro significa gastar menos que el promedio mensual.
-Gastar más que el promedio resta ahorro acumulado.
+Gastar más que el promedio reduce lo ya recuperado.
 Cada dólar no gastado devuelve dinero a mis ahorros.
 
 ## Resultados
@@ -104,7 +104,7 @@ Octubre atrasó la recuperación.
 Noviembre corrigió parte del exceso.
 Diciembre empezó con gasto bajo.
 
-| Mes | Gasto normal | Diferencia contra $358.45 | Pendiente |
+| Mes | Gasto normal | Diferencia contra $358.45 | Falta por recuperar |
 |---|---:|---:|---:|
 | Octubre | $744.89 | -$386.44 | $1,565.73 |
 | Noviembre | $176.42 | +$182.03 | $1,383.70 |
@@ -140,11 +140,11 @@ La rutina mensual toma cerca de 5 minutos.
 
 ## Qué aprendí
 
-La lección principal fue cuidar la base mensual.
+La lección principal fue cuidar el valor de comparación.
 
-- Sin meses anteriores no existe una base confiable.
+- Sin meses anteriores no existe un valor confiable.
 - Sin ese promedio no puedo medir el ahorro.
-- El filtro activo puede cambiar un resultado.
+- Una selección activa puede cambiar un resultado.
 - El tipo de campo puede causar un error.
 - Una fecha mal comparada puede causar un error.
 - El cálculo a mano sirve como prueba final.
@@ -152,8 +152,8 @@ La lección principal fue cuidar la base mensual.
 ## Detalle técnico
 
 El modelo estrella ordena los datos para analizarlos.
-Ese modelo tiene una tabla central llamada Finanzas.
-Esa tabla se conecta con tablas de detalle.
+La tabla central se llama Finanzas.
+Las demás tablas guardan detalles de cada gasto.
 DAX es el lenguaje de fórmulas de Power BI.
 
 | Tabla | Qué guarda |
