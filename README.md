@@ -4,15 +4,26 @@ Soy Erick Moreno.
 Soy Ingeniero Industrial.
 Trabajo en procesos.
 También trabajo en análisis de datos.
-Este proyecto convierte gastos personales en decisiones claras.
+Este es un proyecto completo de finanzas personales.
+La primera parte controla ingresos cada mes.
+También controla gastos cada mes.
+También controla el ahorro cada mes.
+La segunda parte recupera una compra grande.
+Esa recuperación usa solo reducción de gastos.
+No usa ingresos nuevos.
+No es una deuda bancaria.
+Es dinero devuelto poco a poco a mis ahorros.
 Power BI es un programa para crear gráficos con datos.
 
 ![Panel principal](./capturas/panel-principal.png)
 
 ## Qué problema resuelve
 
-El problema era no saber cuánto gasto cada mes.
-Tampoco sabía cuánto ahorro cada mes.
+El problema tenía dos partes.
+Primero necesitaba controlar mi dinero cada mes.
+No sabía cuánto gastaba cada mes.
+Tampoco sabía cuánto ahorraba cada mes.
+Después apareció una compra grande.
 Compré una MacBook Air por $1,179.29 en octubre de 2026.
 No tenía ingresos fijos en ese momento.
 Necesitaba recuperar ese dinero con mis ahorros.
@@ -22,6 +33,7 @@ La pregunta fue simple.
 
 ## Cómo lo resuelve
 
+Primero construí el control mensual.
 El panel ordena ingresos por mes.
 También ordena gastos por mes.
 También ordena gastos por categoría.
@@ -34,6 +46,9 @@ También guardan cuenta.
 También guardan etiqueta.
 DAX es el lenguaje de fórmulas de Power BI.
 Una medida es un cálculo que cambia con los filtros.
+Después agregué la amortización de la compra.
+Amortizar significa recuperar un monto poco a poco.
+Aquí recupero el monto bajando gastos.
 Las fórmulas separan compras grandes de gastos normales.
 Una compra grande cuesta $300 o más.
 Las fórmulas calculan mi gasto normal anterior.
@@ -46,6 +61,9 @@ Gastar más resta ahorro.
 
 ## Qué resultado da
 
+El control mensual creó la base del cálculo.
+Esa base fue $358.45 de gasto normal mensual.
+La amortización usa esa base cada mes.
 El panel muestra cuánto falta por recuperar.
 También muestra cuánto puedo gastar este mes.
 También muestra cuánto ya gasté.
@@ -67,7 +85,10 @@ La explicación completa está en [este documento](./docs/amortizacion-compra-gr
 
 ## Qué aprendí
 
-Aprendí que una fórmula correcta puede mostrar un número falso.
+Aprendí que el control mensual sostiene todo el proyecto.
+Sin meses anteriores no existe una base confiable.
+Sin esa base no puedo medir el ahorro.
+También aprendí que una fórmula correcta puede mostrar un número falso.
 El error puede estar en el filtro aplicado.
 También puede estar en el tipo de campo usado.
 También puede estar en una fecha mal comparada.
