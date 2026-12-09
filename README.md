@@ -4,25 +4,17 @@ Este proyecto controla mis gastos mensuales en Power BI.
 Power BI es un programa para crear gráficos con datos.
 La segunda parte recupera una compra grande bajando gastos.
 
-| Número clave | Valor |
-|---|---:|
-| Gasto promedio mensual | $358.45 |
-| Compra grande recuperada | $1,179.29 |
-| Pendiente al 9 de diciembre | $1,048.55 |
-| Gasto mensual de la meta | Cerca de $184 |
+El orden del proyecto es este.
+
+1. Primero ordeno mis gastos mensuales.
+2. Después calculo mi gasto promedio mensual.
+3. Luego comparo cada mes contra ese promedio.
+4. Esa comparación muestra cuánto falta recuperar.
 
 > Este Power BI no considera ingresos.
 > Solo considera gastos.
 > No es una deuda bancaria.
 > Es dinero devuelto poco a poco a mis ahorros.
-
-![Panel principal](./capturas/panel-principal.png)
-
-Para leer el panel mira tres cosas.
-
-- El gasto del mes muestra lo ya gastado.
-- El promedio mensual marca la comparación.
-- Lo pendiente muestra cuánto falta recuperar.
 
 ## Mapa del proyecto
 
@@ -52,6 +44,25 @@ Estos tres valores cumplen funciones distintas.
 - El gasto promedio mensual es otro valor.
 - Ese promedio salió de febrero a septiembre.
 - La amortización usa ese promedio como base.
+
+### Números de este caso
+
+Ahora sí tienen contexto estos valores.
+
+| Número | Qué significa | Valor |
+|---|---|---:|
+| Gasto promedio mensual | Base para comparar cada mes | $358.45 |
+| Compra grande | Monto total por recuperar | $1,179.29 |
+| Pendiente | Falta al 9 de diciembre | $1,048.55 |
+| Gasto de la meta | Gasto mensual buscado | Cerca de $184 |
+
+![Panel principal](./capturas/panel-principal.png)
+
+Para leer el panel mira tres cosas.
+
+- El gasto del mes muestra lo ya gastado.
+- El promedio mensual marca la comparación.
+- Lo pendiente muestra cuánto falta recuperar.
 
 ## Problema
 
