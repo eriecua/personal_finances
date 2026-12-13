@@ -47,6 +47,9 @@ La tabla compara mi promedio, la compra grande y lo que falta recuperar.
 
 ![Panel principal](./capturas/panel-principal.png)
 
+## Hallazgo principal
+Educación concentra casi un tercio de mi gasto anual por la compra grande
+
 ## Resultado
 
 Octubre atrasó la recuperación.
