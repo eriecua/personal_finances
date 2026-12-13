@@ -40,7 +40,8 @@ La tabla compara mi promedio, la compra grande y lo que falta recuperar.
 
 | Número | Valor |
 |---|---:|
-| Gasto promedio mensual | $358.45 |
+| Gasto promedio mensual (feb - sep) | $358.45 |
+| Gastro promedio total | $454 |
 | Compra grande por recuperar | $1,179.29 |
 | Falta por recuperar | $1,048.55 |
 
